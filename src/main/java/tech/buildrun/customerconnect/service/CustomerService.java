@@ -57,7 +57,6 @@ public class CustomerService {
         customer.setCpf(dto.cpf());
         customer.setEmail(dto.email());
         customer.setNumber(dto.number());
-        customer.setCreatedAt(LocalDateTime.now());
 
         return customerRepository.save(customer);
     }
@@ -79,7 +78,6 @@ public class CustomerService {
         customer.setCpf(dto.cpf());
         customer.setEmail(dto.email());
         customer.setNumber(dto.number());
-        customer.setUpdatedAt(LocalDateTime.now());
 
         return customerRepository.save(customer);
     }

@@ -1,6 +1,5 @@
 package tech.buildrun.customerconnect.controller;
 
-import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tech.buildrun.customerconnect.dto.ApiResponse;
@@ -13,7 +12,7 @@ import tech.buildrun.customerconnect.service.CustomerService;
 import java.net.URI;
 
 @RestController
-@RequestMapping("/customers")
+@RequestMapping(path = "/customers")
 public class CustomerController {
 
     private final CustomerService customerService;
@@ -42,7 +41,8 @@ public class CustomerController {
     }
 
     @DeleteMapping(path = "/{id}")
-    public ResponseEntity<CustomerEntity> deleteCustomer(@PathVariable Long id){
+    public ResponseEntity<CustomerEntity> deleteCustomer(
+            @PathVariable("id") Long id){
 
         var deleted = customerService.deleteCustomer(id);
 
@@ -62,7 +62,7 @@ public class CustomerController {
 
     @PutMapping(path = "/{id}")
     public ResponseEntity<CustomerEntity> updateCustomer(
-            @PathVariable Long id,
+            @PathVariable("id") Long id,
             @RequestBody UpdateCustomerDto dto) {
 
         customerService.updateCustomer(id, dto);

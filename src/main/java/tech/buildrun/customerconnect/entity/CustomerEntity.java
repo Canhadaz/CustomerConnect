@@ -3,7 +3,10 @@ package tech.buildrun.customerconnect.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.validator.constraints.br.CPF;
 import org.springframework.format.annotation.NumberFormat;
 
@@ -34,12 +37,18 @@ public class CustomerEntity {
     private String email;
 
     @NotBlank
+    @Pattern(
+            regexp = "^\\d{10,11}$",
+            message = "Invalid phone number"
+    )
     @Column(name = "number", nullable = false, unique = true)
     private String number;
 
-    @Column(name = "creation-time", nullable = false)
+    @CreationTimestamp
+    @Column(name = "creation-time")
     private LocalDateTime createdAt;
 
+    @UpdateTimestamp
     @Column(name = "updation-time")
     private LocalDateTime updatedAt;
 
