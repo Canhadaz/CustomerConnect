@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import tech.buildrun.customerconnect.dto.ApiResponse;
 import tech.buildrun.customerconnect.dto.CreateCustomerDto;
 import tech.buildrun.customerconnect.dto.PaginationResponse;
+import tech.buildrun.customerconnect.dto.UpdateCustomerDto;
 import tech.buildrun.customerconnect.entity.CustomerEntity;
 import tech.buildrun.customerconnect.service.CustomerService;
 
@@ -40,6 +41,16 @@ public class CustomerController {
         ));
     }
 
+    @DeleteMapping(path = "/{id}")
+    public ResponseEntity<CustomerEntity> deleteCustomer(@PathVariable Long id){
+
+        var deleted = customerService.deleteCustomer(id);
+
+        return deleted ?
+                ResponseEntity.noContent().build() :
+                ResponseEntity.notFound().build();
+    }
+
     @PostMapping
     public ResponseEntity<CustomerEntity> createCustomer(
             @RequestBody CreateCustomerDto dto){
@@ -47,5 +58,15 @@ public class CustomerController {
         var customer = customerService.createCustomer(dto);
 
         return ResponseEntity.created(URI.create("/customers/" + customer.getCustomerId())).build();
+    }
+
+    @PutMapping(path = "/{id}")
+    public ResponseEntity<CustomerEntity> updateCustomer(
+            @PathVariable Long id,
+            @RequestBody UpdateCustomerDto dto) {
+
+        customerService.updateCustomer(id, dto);
+
+        return ResponseEntity.noContent().build();
     }
 }

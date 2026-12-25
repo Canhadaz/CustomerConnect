@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class CustomerEntity {
 
     @Id
-    @Column(name = "customer_id")
+    @Column(name = "customer_id", unique = true)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long customerId;
 
@@ -39,6 +39,17 @@ public class CustomerEntity {
 
     @Column(name = "creation-time", nullable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "updation-time")
+    private LocalDateTime updatedAt;
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 
     public CustomerEntity() {}
 
