@@ -1,12 +1,16 @@
 package tech.buildrun.customerconnect.service;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tech.buildrun.customerconnect.dto.CreateCustomerDto;
 import tech.buildrun.customerconnect.entity.CustomerEntity;
 import tech.buildrun.customerconnect.repository.CustomerRepository;
 
 import java.time.LocalDateTime;
+
+import static java.util.Objects.isNull;
+import static org.springframework.util.StringUtils.hasText;
 
 @Service
 public class CustomerService {
@@ -21,12 +25,29 @@ public class CustomerService {
     //=======================================================
     // SERVICE HTTP METHODS
     //=======================================================
-    public Page<CustomerEntity> findAll(){
-        return null;
+
+    // GET (all) - pagination
+    public Page<CustomerEntity> findAll(Integer page,
+                                        Integer pageSize,
+                                        String cpf,
+                                        String email){
+
+        if (hasText(cpf) && !isNull(email)){
+            return customerRepository.findByCpfAndEmail(cpf, email, PageRequest.of(page,pageSize));
+        }
+        if (hasText(cpf)){
+            return customerRepository.findByCpf(cpf, PageRequest.of(page, pageSize));
+        }
+        if (hasText(email)){
+            return customerRepository.findByEmail(email, PageRequest.of(page, pageSize));
+        }
+
+        return customerRepository.findAll(PageRequest.of(page, pageSize));
     }
-
+    // PUT
     public CustomerEntity createCustomer(CreateCustomerDto dto){
-
+        // cpfs gerados para exemplo:
+        // 273.033.370-32 | 016.568.870-02 | 172.865.280-41 | 777.894.930-00
         var customer = new CustomerEntity();
 
         customer.setName(dto.name());
@@ -37,4 +58,5 @@ public class CustomerService {
 
         return customerRepository.save(customer);
     }
+
 }

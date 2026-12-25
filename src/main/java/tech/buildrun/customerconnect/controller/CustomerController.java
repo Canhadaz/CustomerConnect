@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tech.buildrun.customerconnect.dto.ApiResponse;
 import tech.buildrun.customerconnect.dto.CreateCustomerDto;
+import tech.buildrun.customerconnect.dto.PaginationResponse;
 import tech.buildrun.customerconnect.entity.CustomerEntity;
 import tech.buildrun.customerconnect.service.CustomerService;
 
@@ -27,7 +28,16 @@ public class CustomerController {
             @RequestParam(name = "cpf", required = false) String cpf,
             @RequestParam(name = "email", required = false) String email){
 
-        return ResponseEntity.ok().build();
+        var pageResponse = customerService.findAll(page, pageSize, cpf, email);
+
+        return ResponseEntity.ok(new ApiResponse<>(
+                pageResponse.getContent(),
+                new PaginationResponse(
+                        pageResponse.getNumber(),
+                        pageResponse.getSize(),
+                        pageResponse.getTotalElements(),
+                        pageResponse.getTotalPages())
+        ));
     }
 
     @PostMapping

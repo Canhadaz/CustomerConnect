@@ -25,7 +25,7 @@ public class CustomerEntity {
 
     @CPF
     @NotBlank
-    @Column(name = "CPF", nullable = false, unique = true, length = 14)
+    @Column(name = "cpf", nullable = false, unique = true, length = 14)
     private String cpf;
 
     @Email
