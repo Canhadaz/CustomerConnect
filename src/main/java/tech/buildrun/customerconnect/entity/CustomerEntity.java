@@ -20,7 +20,7 @@ public class CustomerEntity {
 
     @NotBlank
     @Size(min = 2, max = 100)
-    @Column(name = "name", nullable = false, unique = true)
+    @Column(name = "name", nullable = false)
     private String name;
 
     @CPF

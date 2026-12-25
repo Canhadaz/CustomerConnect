@@ -1,4 +1,17 @@
 package tech.buildrun.customerconnect.repository;
 
-public class CustomerRepository {
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import tech.buildrun.customerconnect.entity.CustomerEntity;
+
+@Repository
+public interface CustomerRepository extends JpaRepository {
+
+    Page<CustomerEntity> findByCpf(String email, PageRequest pageRequest);
+
+    Page<CustomerEntity> findByEmail(String email, PageRequest pageRequest);
+
+    Page<CustomerEntity> findByCpfAndEmail(String cpf, String email, PageRequest pageRequest);
 }
