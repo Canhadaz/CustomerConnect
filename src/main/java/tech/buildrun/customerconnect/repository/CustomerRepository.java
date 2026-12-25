@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import tech.buildrun.customerconnect.entity.CustomerEntity;
 
 @Repository
-public interface CustomerRepository extends JpaRepository {
+public interface CustomerRepository extends JpaRepository<CustomerEntity, Long> {
 
     Page<CustomerEntity> findByCpf(String email, PageRequest pageRequest);
 
